@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Query TF2 server via A2S (UDP, from US runner)
-        run: python3 scripts/tcp_probe.py
+        run: python3 scripts/a2s_query.py
 
       - name: Show result
         run: cat result.json
