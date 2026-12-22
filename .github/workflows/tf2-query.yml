@@ -1,0 +1,44 @@
+name: TF2 A2S Query
+
+on:
+  workflow_dispatch:
+    inputs:
+      requester:
+        description: 'Who triggered this query'
+        required: false
+        default: 'workbuddy'
+  schedule:
+    # 每 5 分钟自动跑一次，保持数据新鲜（公开仓库无 Actions 时长限制）
+    - cron: '*/5 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Query TF2 server via A2S (UDP, from US runner)
+        run: python3 scripts/a2s_query.py
+
+      - name: Show result
+        run: cat result.json
+
+      - name: Upload result artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tf2-result
+          path: result.json
+          retention-days: 1
+
+      - name: Commit result to repo (latest.json)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp result.json latest.json
+          git add latest.json
+          git commit -m "chore: update TF2 server snapshot $(date -u +%H:%M:%S)" || echo "no changes"
+          git push
