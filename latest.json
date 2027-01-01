@@ -1,8 +1,8 @@
 {
   "host": "205.178.182.27",
   "port": 27015,
-  "queried_at_cst": "2027-01-01 12:05:20 CST",
-  "queried_at_utc": "2027-01-01 04:05:20 UTC",
+  "queried_at_cst": "2027-01-01 20:43:13 CST",
+  "queried_at_utc": "2027-01-01 12:43:13 UTC",
   "diagnostics": {
     "udp_outbound_dns": "OK (61 bytes)",
     "tcp_27015": "CONNECT OK"
